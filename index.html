@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập Lịch sử – Bài 8: Cuộc kháng chiến chống Mỹ, cứu nước (1954–1975)</title>
+<style>
+:root{
+  --bg:#1f0807;--panel:#2b0d0b;--panel2:#3a1310;--line:#6a2b1f;
+  --text:#fdf1e1;--muted:#d8b48f;--gold:#f6c453;--blue:#ffb08a;
+  --ok:#3ccf8e;--bad:#ff6b6b;--warn:#ffb347;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse 120% 70% at 50% 0%,#5a1610 0%,#2e0b09 45%,var(--bg) 100%) fixed,var(--bg);color:var(--text);font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.55}
+button{font:inherit;color:inherit;cursor:pointer}
+.dt{color:var(--gold);font-weight:700;white-space:nowrap}
+.ev{color:var(--blue);font-weight:700}
+.kw{color:#fff;font-weight:700}
+
+/* ---------- Header ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(31,8,7,.94);backdrop-filter:blur(8px);border-bottom:2px solid #b8862b;box-shadow:0 2px 0 #5a1610}
+.hd-in{max-width:1200px;margin:0 auto;padding:12px 16px 0}
+.title{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.title h1{margin:0;font-size:clamp(18px,3.2vw,28px);letter-spacing:.5px;font-weight:800;
+  background:linear-gradient(90deg,#ffe29a,#f6c453);-webkit-background-clip:text;background-clip:text;color:transparent}
+.title .sub{color:var(--muted);font-size:14px}
+.title .author{color:var(--muted);font-size:13px;font-style:italic;margin-top:2px}
+.title .author.src{font-size:12px;margin-top:0;opacity:.85}
+.title .help{margin-left:auto;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+.title .help:hover{border-color:var(--gold)}
+nav{display:flex;gap:6px;margin-top:10px;overflow-x:auto}
+nav button{flex:1 0 auto;background:none;border:none;border-bottom:3px solid transparent;padding:10px 14px;color:var(--muted);font-weight:600;font-size:15px}
+nav button.on{color:var(--text);border-color:var(--gold)}
+nav button:hover{color:var(--text)}
+main{max-width:1200px;margin:0 auto;padding:16px}
+.view{display:none}
+.view.on{display:block}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600;transition:border-color .2s,background .2s}
+.btn:hover{border-color:var(--gold)}
+.btn.pri{background:#8a2a1a;border-color:#c0602a}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hint{color:var(--muted);font-size:13px}
+
+/* ---------- badges in lines ---------- */
+.bd{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.3px;padding:1px 7px;border-radius:6px;margin-right:6px;vertical-align:1px;text-transform:uppercase}
+li.kq .bd{background:#1d6b47;color:#c9ffe4}
+li.yn .bd{background:#5b3aa8;color:#eadfff}
+li.nt .bd{background:#8a4b12;color:#ffe2c2}
+li.mt .bd{background:#1f4f7a;color:#d6ecff}
+
+/* ---------- Accordion ---------- */
+.sec{--c:#e05a47;margin-bottom:14px;border-radius:14px;overflow:hidden;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:var(--panel)}
+.sh{width:100%;display:flex;align-items:center;gap:14px;text-align:left;border:none;padding:14px 16px;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--c) 85%,#000) 0%,color-mix(in srgb,var(--c) 45%,#2b0d0b) 100%)}
+.sh .num{flex:none;width:44px;height:44px;border-radius:12px;background:rgba(0,0,0,.28);border:2px solid rgba(255,255,255,.5);display:grid;place-items:center;font-size:22px;font-weight:900;color:#fff}
+.sh .st{flex:1;font-size:clamp(16px,2.4vw,20px);font-weight:800;color:#fff;letter-spacing:.3px;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.ic{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.25);position:relative}
+.ic::before,.ic::after{content:"";position:absolute;width:12px;height:2.5px;background:#fff;border-radius:2px;transition:transform .25s}
+.ic::after{transform:rotate(90deg)}
+.open>.sh .ic::after,.open>.ah .ic::after{transform:rotate(0)}
+.ab{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.open>.ab{grid-template-rows:1fr}
+.abi{overflow:hidden;min-height:0}
+.sec>.ab>.abi>.pad{padding:12px}
+.ai{margin:8px 0;border-radius:10px;border:1px solid color-mix(in srgb,var(--c) 30%,transparent);
+  background:color-mix(in srgb,var(--c) 7%,#2b0d0b);border-left:4px solid var(--c)}
+.ai .ai{background:color-mix(in srgb,var(--c) 5%,#2a0c0a);border-left-width:3px}
+.ah{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:none;border:none;padding:11px 12px}
+.ah .at{flex:1;font-weight:700;font-size:16px;color:color-mix(in srgb,var(--c) 35%,#fff)}
+.ah .ic{width:24px;height:24px;background:color-mix(in srgb,var(--c) 35%,transparent)}
+.ah .ic::before,.ah .ic::after{width:10px}
+.ai>.ab>.abi>.pad{padding:0 12px 10px 14px}
+.ai.qa>.ah .at::before{content:"?";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--c);color:#111;font-weight:900;margin-right:8px;font-size:14px}
+.ai.qa.open>.ah .at::before{content:"✓"}
+ul.ln{margin:4px 0 6px;padding-left:20px}
+ul.ln li{margin:5px 0}
+ul.ln li.sub{margin-left:22px;list-style:circle;color:#f0d9c0}
+ul.ln li.hd{list-style:none;margin-left:-20px;margin-top:10px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.3px;border-bottom:1px dashed color-mix(in srgb,var(--c) 50%,transparent);padding-bottom:3px}
+ul.ln li.kq,ul.ln li.yn,ul.ln li.nt,ul.ln li.mt{list-style:none;margin-left:-20px;padding:6px 10px;border-radius:8px}
+ul.ln li.kq{background:rgba(60,207,142,.09);border-left:3px solid #3ccf8e}
+ul.ln li.yn{background:rgba(155,108,240,.12);border-left:3px solid #a37cf5}
+ul.ln li.nt{background:rgba(240,138,36,.10);border-left:3px solid #f08a24}
+ul.ln li.mt{background:rgba(59,142,240,.10);border-left:3px solid #3b8ef0}
+.quote{margin:10px 0;padding:12px 14px;border-left:4px solid var(--gold);background:rgba(255,209,102,.07);border-radius:8px;font-style:italic}
+
+/* ---------- Quiz ---------- */
+.qbar{position:sticky;top:calc(var(--hh,112px) + 6px);z-index:20;background:rgba(43,13,11,.96);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.prog{flex:1 1 200px;height:10px;background:#1f0807;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3b8ef0,#3ccf8e);transition:width .3s}
+.stat{font-size:14px;color:var(--muted)}
+.stat b{color:var(--text)}
+.chkl{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);cursor:pointer}
+.qc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.qc.right{border-color:rgba(60,207,142,.6)}
+.qc.wrong{border-color:rgba(255,107,107,.6)}
+.qh{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.qn{font-weight:800;color:var(--gold)}
+.lv{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px}
+.lv-nb{background:#1f4f7a;color:#d6ecff}.lv-th{background:#5b3aa8;color:#eadfff}.lv-vd{background:#8a4b12;color:#ffe2c2}
+.qq{font-weight:600;font-size:16.5px;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+@media(min-width:800px){.opts{grid-template-columns:1fr 1fr}}
+.op{display:flex;gap:10px;align-items:flex-start;text-align:left;background:var(--panel2);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;transition:border-color .15s,background .15s}
+.op:hover:not(:disabled){border-color:#a06040}
+.op .ol{flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:#1f0807;font-weight:800;font-size:14px}
+.op.sel{border-color:var(--blue);background:#5a2a12}
+.op.sel .ol{background:var(--blue);color:#111}
+.op.cor{border-color:var(--ok);background:rgba(60,207,142,.14)}
+.op.cor .ol{background:var(--ok);color:#111}
+.op.inc{border-color:var(--bad);background:rgba(255,107,107,.13)}
+.op.inc .ol{background:var(--bad);color:#111}
+.op:disabled{cursor:default}
+.qrow{margin-top:10px;display:flex;gap:8px}
+.ex{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:#240a09;border:1px solid var(--line);font-size:15px}
+.qc.done .ex{display:block}
+.ex .v{font-weight:800}
+.ex .v.r{color:var(--ok)}.ex .v.w{color:var(--bad)}
+.result{display:none;background:linear-gradient(135deg,#5a1a12,#3a0f0c);border:1px solid #c0602a;border-radius:16px;padding:18px;margin-bottom:16px;text-align:center}
+.result.on{display:block}
+.result .sc{font-size:46px;font-weight:900;color:var(--gold);line-height:1.1}
+.result p{margin:6px 0}
+.only-wrong .qc:not(.wrong){display:none}
+
+/* ---------- Dialog ---------- */
+dialog{max-width:760px;width:calc(100% - 24px);background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:0}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.dlg{padding:18px 20px;max-height:80vh;overflow:auto}
+.dlg h2{margin:0 0 8px;color:var(--gold);font-size:20px}
+.dlg h3{margin:16px 0 6px;font-size:16.5px;color:var(--blue)}
+.dlg ol,.dlg ul{padding-left:22px}
+.dlg li{margin:4px 0}
+.dlg code{background:#1f0807;padding:1px 6px;border-radius:5px}
+.dlg-f{padding:10px 20px;border-top:1px solid var(--line);text-align:right}
+footer{max-width:1200px;margin:10px auto 30px;padding:0 16px;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:720px){
+  main{padding:10px}
+  header{position:static}
+  nav button{flex:1 1 0;min-width:0;padding:10px 4px;font-size:14px}
+  .qbar{top:6px!important}
+  .title .help{padding:4px 10px;font-size:13px}
+  .sh{padding:12px}
+  .sh .num{width:38px;height:38px;font-size:19px}
+  .ah .at{font-size:15.5px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd-in">
+    <div class="title">
+      <div class="ttl">
+        <h1>CUỘC KHÁNG CHIẾN CHỐNG MỸ, CỨU NƯỚC (1954–1975)</h1>
+        <div class="author">Bài của Trương Ngọc Khánh 12A1 – THPT Nguyễn Huệ</div>
+        <div class="author src">Nguồn: Tài liệu hướng dẫn ôn thi tốt nghiệp THPT môn Lịch sử năm 2027 – thầy Trần Xuân Nhật</div>
+        <div class="author src">Website được xây dựng với sự hỗ trợ của trí tuệ nhân tạo: Claude, Gemini, ChatGPT</div>
+      </div>
+      <span class="sub">Bài 8 · Ôn tập Lịch sử</span>
+      <button class="help" id="helpBtn">❓ Hướng dẫn</button>
+    </div>
+    <nav>
+      <button data-v="acc" class="on">📚 Hệ thống kiến thức</button>
+      <button data-v="quiz">📝 Luyện tập trắc nghiệm</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ========== ACCORDION ========== -->
+  <section class="view on" id="v-acc">
+    <div class="toolbar">
+      <button class="btn" id="accexp">⊕ Mở rộng toàn bộ</button>
+      <button class="btn" id="acccol">⊖ Thu gọn toàn bộ</button>
+      <span class="hint">Bấm vào từng tiêu đề để đóng/mở. Chú thích:
+        <span class="dt">mốc thời gian</span> · <span class="ev">sự kiện, chiến dịch</span> · <b class="kw">từ khóa</b></span>
+    </div>
+    <div id="acc"></div>
+  </section>
+
+  <!-- ========== QUIZ ========== -->
+  <section class="view" id="v-quiz">
+    <div class="toolbar">
+      <label class="chkl"><input type="checkbox" id="shq" checked> Trộn thứ tự câu hỏi</label>
+      <label class="chkl"><input type="checkbox" id="sho" checked> Trộn phương án</label>
+      <button class="btn" id="qnew">🔄 Làm lại / Đề mới</button>
+    </div>
+    <div class="qbar">
+      <div class="stat">Đã làm <b id="qdone">0</b>/<b id="qtot">0</b> · Đúng <b id="qright">0</b></div>
+      <div class="prog"><i id="qprog"></i></div>
+      <button class="btn pri" id="qsubmit">Nộp bài & chấm điểm</button>
+    </div>
+    <div class="result" id="qres"></div>
+    <div id="quiz"></div>
+    <div class="toolbar" style="justify-content:center">
+      <button class="btn pri" id="qsubmit2">Nộp bài & chấm điểm</button>
+      <button class="btn" id="qnew2">🔄 Làm lại</button>
+    </div>
+  </section>
+</main>
+
+<footer>Website ôn tập được xây dựng từ tài liệu Bài 8 · Hoạt động offline, không cần tài khoản · Có thể chia sẻ miễn phí</footer>
+
+<dialog id="help">
+  <div class="dlg">
+    <h2>Hướng dẫn sử dụng & chia sẻ</h2>
+    <h3>1. Hai chế độ học</h3>
+    <ul>
+      <li><b>Hệ thống kiến thức</b> – học bài chi tiết theo 10 phần; phần 10 dạng hỏi – đáp (bấm câu hỏi để xem đáp án).</li>
+      <li><b>Luyện tập trắc nghiệm</b> – chọn đáp án → <b>Kiểm tra</b> để xem đúng/sai và giải thích → <b>Nộp bài</b> để chấm điểm → <b>Làm lại</b> để nhận đề trộn mới.</li>
+    </ul>
+    <h3>2. Lưu về máy và dùng offline</h3>
+    <ol>
+      <li>Lưu file <code>index.html</code> vào máy (có thể đổi tên, ví dụ <code>OnTap_Bai8.html</code>).</li>
+      <li>Nhấp đúp vào file, hoặc chuột phải → <b>Open with</b> → <b>Google Chrome</b> / <b>Microsoft Edge</b>.</li>
+      <li>Toàn bộ mã nằm trong một file duy nhất, không cần Internet, không cần tài khoản. Có thể gửi file qua Zalo, Messenger, email, USB cho bạn bè.</li>
+    </ol>
+  </div>
+  <div class="dlg-f"><button class="btn pri" id="helpClose">Đóng</button></div>
+</dialog>
+
+<script>
+/* =====================================================================
+   DỮ LIỆU – Quy ước định dạng:
+   {...}  = mốc thời gian   ##...## = sự kiện/chiến dịch   **...** = từ khóa
+   Tiền tố dòng: KQ: kết quả · YN: ý nghĩa · NT: nghệ thuật quân sự
+                 MT: mục tiêu · #H: tiêu đề nhỏ · > ý phụ
+   ===================================================================== */
+
+/* ---------------- HỆ THỐNG KIẾN THỨC (10 PHẦN) ---------------- */
+const ACC=[
+{n:1,c:"#c0442f",t:"BỐI CẢNH LỊCH SỬ (SAU 1954)",items:[
+ {t:"Thế giới",l:["Hệ thống **xã hội chủ nghĩa** ngày càng lớn mạnh về kinh tế, quân sự, khoa học, kĩ thuật","**Chiến tranh lạnh** và cục diện đối đầu **Đông – Tây** ngày càng căng thẳng; quan hệ giữa các nước lớn diễn biến phức tạp","Phong trào **giải phóng dân tộc**, phong trào đấu tranh vì **hòa bình, dân chủ** phát triển mạnh"]},
+ {t:"Trong nước",l:["Sau khi **Hiệp định Giơ-ne-vơ** được kí kết, Việt Nam **tạm thời bị chia cắt thành hai miền**","#H:Miền Bắc","**Hoàn toàn giải phóng**, đi lên xây dựng **chủ nghĩa xã hội**","Tạo điều kiện thực hiện các nhiệm vụ cách mạng của cả nước","#H:Miền Nam","**Mỹ thay thế Pháp**, dựng lên chính quyền **Ngô Đình Diệm**, phá hoại Hiệp định Giơ-ne-vơ","Âm mưu: chia cắt Việt Nam, biến miền Nam thành **thuộc địa kiểu mới** và **căn cứ quân sự** của Mỹ ở Đông Nam Á"]}]},
+
+{n:2,c:"#e57a1c",t:"GIAI ĐOẠN 1954 – 1960",items:[
+ {t:"Miền Bắc",items:[
+  {t:"1954 – 1957: Cải cách ruộng đất, khôi phục kinh tế",l:["{1954 – 1956}: tiến hành **6 đợt giảm tô** và **4 đợt cải cách ruộng đất**","KQ:Khẩu hiệu **“Người cày có ruộng”** thành hiện thực; giai cấp địa chủ bị xóa bỏ; nông dân được giải phóng, làm chủ nông thôn","**Khôi phục kinh tế, hàn gắn vết thương chiến tranh** được triển khai rộng rãi trong tất cả các ngành, các lĩnh vực"]},
+  {t:"1958 – 1960: Cải tạo quan hệ sản xuất",l:["Cải tạo quan hệ sản xuất trên các lĩnh vực kinh tế, khâu chính là **hợp tác hóa nông nghiệp**","Nhiệm vụ trọng tâm: phát triển các thành phần **kinh tế quốc doanh**"]},
+  {t:"Ý nghĩa",l:["YN:Bước đầu phát triển kinh tế – xã hội, làm **cơ cấu kinh tế – xã hội miền Bắc thay đổi**","YN:Tạo cơ sở xây dựng **chủ nghĩa xã hội** trong giai đoạn tiếp theo","YN:Xây dựng miền Bắc thành **căn cứ địa cách mạng của cả nước**, **hậu phương vững chắc** của cuộc kháng chiến"]}]},
+ {t:"Miền Nam",items:[
+  {t:"1954 – 1958: Đấu tranh chính trị",l:["Chống chế độ Mỹ – Diệm, **giữ gìn và phát triển lực lượng cách mạng**","Đòi Mỹ – Diệm **thi hành Hiệp định Giơ-ne-vơ**, đòi tự do, dân chủ; chống khủng bố, đàn áp","Từ năm {1957}: bước đầu chuyển sang **kết hợp đấu tranh chính trị với đấu tranh vũ trang**"]},
+  {t:"1959 – 1960: Phong trào Đồng khởi",l:["##Nghị quyết 15## của Đảng Lao động Việt Nam: quyết định sử dụng **bạo lực cách mạng** để đánh đổ chính quyền Mỹ – Diệm","#H:Diễn biến","Ban đầu nổ ra lẻ tẻ ở **Vĩnh Thạnh** (Bình Định), **Bác Ái** (Ninh Thuận), **Trà Bồng** (Quảng Ngãi)","Lan nhanh khắp Nam Bộ, Nam Trung Bộ, Tây Nguyên, Trung Trung Bộ; tiêu biểu là tỉnh **Bến Tre**"]},
+  {t:"Ý nghĩa của phong trào Đồng khởi",l:["YN:Giáng đòn nặng nề vào chính sách **thực dân mới** của Mỹ","YN:Làm **lung lay chính quyền Ngô Đình Diệm**","YN:Đưa cách mạng miền Nam từ thế **giữ gìn lực lượng** sang thế **tiến công**","YN:{20/12/1960}: ##Mặt trận Dân tộc giải phóng miền Nam Việt Nam## ra đời"]}]}]},
+
+{n:3,c:"#d9a514",t:"GIAI ĐOẠN 1961 – 1965",items:[
+ {t:"Đại hội đại biểu toàn quốc lần thứ III của Đảng (9/1960)",items:[
+  {t:"Nhiệm vụ",l:["**Miền Bắc**: thực hiện **cách mạng xã hội chủ nghĩa**","**Miền Nam**: tiếp tục **cách mạng dân tộc dân chủ nhân dân**, chống Mỹ và chính quyền tay sai Sài Gòn","**Cả nước**: hoàn thành cách mạng dân tộc dân chủ nhân dân, thực hiện hòa bình, thống nhất đất nước, đi lên CNXH"]},
+  {t:"Vai trò và mối quan hệ của cách mạng hai miền",l:["**Miền Bắc**: có vai trò **quyết định nhất** đối với sự phát triển của cách mạng cả nước","**Miền Nam**: có vai trò **quyết định trực tiếp** đối với sự nghiệp giải phóng miền Nam","Quan hệ **mật thiết, gắn bó, tác động lẫn nhau** nhằm hoàn thành nhiệm vụ chung"]}]},
+ {t:"Miền Bắc: Kế hoạch Nhà nước 5 năm lần thứ nhất (1961 – 1965)",l:["MT:Bước đầu xây dựng **cơ sở vật chất – kĩ thuật** của chủ nghĩa xã hội","#H:Nhiệm vụ","Trọng tâm: phát triển **công nghiệp, nông nghiệp**","Tiếp tục cải tạo XHCN, tăng cường kinh tế quốc doanh, cải thiện đời sống nhân dân, củng cố quốc phòng, an ninh","KQ:Bộ mặt xã hội miền Bắc thay đổi; **sức mạnh hậu phương** được tăng cường","KQ:Hoạt động **chi viện cho tiền tuyến miền Nam** được đẩy mạnh"]},
+ {t:"Chiến lược “Chiến tranh đặc biệt” của Mỹ (1961 – 1965)",items:[
+  {t:"Hoàn cảnh và khái niệm",l:["Hoàn cảnh: hình thức thống trị bằng chính quyền tay sai độc tài **Ngô Đình Diệm** thất bại","Khái niệm: chiến tranh xâm lược **thực dân mới**",">Lực lượng tiến hành: **quân đội Sài Gòn**",">Chỉ huy: **cố vấn Mỹ**",">Dựa vào vũ khí, trang bị kĩ thuật, phương tiện chiến tranh của Mỹ"]},
+  {t:"Âm mưu",l:["Âm mưu chiến lược: **chia cắt lâu dài Việt Nam**","Âm mưu cơ bản: **“dùng người Việt đánh người Việt”**"]},
+  {t:"Thủ đoạn",l:["**Kế hoạch Xta-lây Tay-lo**: bình định miền Nam trong **18 tháng**","Dồn dân lập **“ấp chiến lược”** – “xương sống” của “Chiến tranh đặc biệt”","Chiến thuật mới: **“trực thăng vận”, “thiết xa vận”**","Tăng viện trợ quân sự, tăng cố vấn và quân đội Sài Gòn; lập **Bộ chỉ huy quân sự Mỹ ở miền Nam (MACV)**","**Kế hoạch Giônxơn – Mác Namara**: bình định **có trọng điểm** miền Nam trong **2 năm**"]}]},
+ {t:"Quân dân miền Nam chống “Chiến tranh đặc biệt”",items:[
+  {t:"Mặt trận chính trị",l:["Đấu tranh sôi nổi, tiêu biểu là **phong trào Phật giáo**","KQ:Góp phần đưa đến **sự sụp đổ của chính quyền Ngô Đình Diệm**"]},
+  {t:"Mặt trận chống, phá “ấp chiến lược”",l:["Phong trào phá “ấp chiến lược” ở nông thôn diễn ra mạnh mẽ","KQ:Đến giữa năm {1965}: “ấp chiến lược” **bị phá sản về cơ bản**"]},
+  {t:"Mặt trận quân sự",l:["##Chiến thắng Ấp Bắc## ({1963})","YN:Mở ra khả năng đánh bại **“trực thăng vận, thiết xa vận”**; chứng minh quân dân ta có thể đánh bại “Chiến tranh đặc biệt”","Đông – Xuân {1964 – 1965}: ##Bình Giã, Ba Gia, An Lão, Đồng Xoài##","KQ:Làm **phá sản hoàn toàn** chiến lược “Chiến tranh đặc biệt”"]}]}]},
+
+{n:4,c:"#2f7fe0",t:"GIAI ĐOẠN 1965 – 1968",items:[
+ {t:"Chiến lược “Chiến tranh cục bộ” của Mỹ (1965 – 1968)",items:[
+  {t:"Hoàn cảnh và khái niệm",l:["Hoàn cảnh: sau thất bại của **“Chiến tranh đặc biệt”**","Khái niệm: chiến tranh xâm lược **thực dân mới**, tiến hành bằng **quân đội Mỹ, quân đồng minh của Mỹ và quân đội Sài Gòn**"]},
+  {t:"Âm mưu",l:["Giành lại **thế chủ động** trên chiến trường, đẩy ta về thế **phòng ngự, bị động**"]},
+  {t:"Thủ đoạn",l:["Hành quân **“tìm diệt”** vào căn cứ quân giải phóng ở **Vạn Tường** (Quảng Ngãi)","Hai cuộc **phản công chiến lược mùa khô** với hàng loạt cuộc hành quân **“tìm diệt”** và **“bình định”** vào vùng “Đất thánh Việt Cộng”",">Nhằm tiêu diệt cơ quan đầu não và lực lượng kháng chiến của ta","{1965}: tiến hành **chiến tranh phá hoại miền Bắc lần thứ nhất**"]}]},
+ {t:"Quân dân miền Nam chống “Chiến tranh cục bộ”",items:[
+  {t:"Mặt trận chính trị",l:["Ở thành thị: công nhân, trí thức, học sinh, sinh viên… **đòi Mỹ rút quân về nước**, đòi tự do, dân chủ","KQ:**Vị thế, uy tín** của Mặt trận Dân tộc giải phóng miền Nam Việt Nam được nâng cao trên trường quốc tế"]},
+  {t:"Mặt trận quân sự: Vạn Tường và hai mùa khô",l:["{18/8/1965}: ##Chiến thắng Vạn Tường##","YN:Mở ra khả năng **đánh thắng Mỹ** trong “Chiến tranh cục bộ”","Đập tan **2 cuộc phản công** của quân Mỹ và đồng minh trong hai mùa khô {1965 – 1966} và {1966 – 1967}"]},
+  {t:"Tổng tiến công và nổi dậy Xuân 1968",l:["Trọng tâm: các **đô thị**","YN:Mở ra **bước ngoặt** của cuộc kháng chiến chống Mỹ, cứu nước:",">Làm **lung lay ý chí xâm lược** của Mỹ",">Buộc Mỹ phải **“phi Mỹ hóa”** chiến tranh xâm lược",">Buộc Mỹ **chấm dứt không điều kiện** chiến tranh phá hoại miền Bắc",">Buộc Mỹ chấp nhận **đàm phán ở Pa-ri** để bàn về chấm dứt chiến tranh"]}]},
+ {t:"Miền Bắc chống chiến tranh phá hoại lần thứ nhất",l:["Mỹ dựng lên **sự kiện “Vịnh Bắc Bộ”** ({5/8/1964}); từ năm {1965} chính thức mở rộng chiến tranh ra miền Bắc lần thứ nhất","Quân dân miền Bắc chuyển mọi hoạt động sang **thời chiến**:",">**Chiến đấu** chống chiến tranh phá hoại",">Tiếp tục **phát triển kinh tế – xã hội**",">Thực hiện **nghĩa vụ hậu phương lớn** đối với miền Nam"]}]},
+
+{n:5,c:"#27a660",t:"GIAI ĐOẠN 1969 – 1973",items:[
+ {t:"Chiến lược “Việt Nam hóa chiến tranh” của Mỹ",items:[
+  {t:"Hoàn cảnh và khái niệm",l:["Hoàn cảnh: sau thất bại của **“Chiến tranh cục bộ”**","Khái niệm: chiến tranh xâm lược thực dân kiểu mới",">Lực lượng chủ yếu: **quân đội Sài Gòn**",">Phối hợp **hỏa lực, không quân, hậu cần** của Mỹ; do **cố vấn Mỹ** chỉ huy"]},
+  {t:"Âm mưu",l:["**“Dùng người Việt đánh người Việt”**, mở rộng ra **“dùng người Đông Dương đánh người Đông Dương”**"]},
+  {t:"Thủ đoạn",l:["Hỗ trợ quân đội Sài Gòn hành quân sang **Cam-pu-chia** ({1970}), tăng cường chiến tranh ở **Lào** ({1971})","**Ngoại giao**: thỏa hiệp với **Trung Quốc**, hòa hoãn với **Liên Xô** để hạn chế sự giúp đỡ của hai nước này đối với Việt Nam"]}]},
+ {t:"Quân dân miền Nam chống “Việt Nam hóa chiến tranh”",items:[
+  {t:"Mặt trận chính trị",l:["{6/1969}: ##Chính phủ Cách mạng lâm thời Cộng hòa miền Nam Việt Nam## ra đời","{4/1970}: ##Hội nghị cấp cao ba nước Đông Dương## – quyết tâm đoàn kết chiến đấu chống Mỹ"]},
+  {t:"Mặt trận quân sự: phối hợp ba nước Đông Dương",l:["{1970}: phối hợp với quân dân **Cam-pu-chia** đánh bại cuộc hành quân xâm lược Cam-pu-chia","{1971}: phối hợp với quân dân **Lào** đánh bại cuộc hành quân **Lam Sơn 719** ở ##Đường 9 – Nam Lào##","KQ:Giữ vững **hành lang chiến lược** của cách mạng Đông Dương"]},
+  {t:"Tiến công chiến lược năm 1972",l:["{30/3/1972}: đánh vào **Quảng Trị** – hướng tiến công chủ yếu, rồi phát triển rộng khắp chiến trường miền Nam","KQ:Cuối {6/1972}: chọc thủng 3 phòng tuyến mạnh nhất của địch: **Quảng Trị, Tây Nguyên, Đông Nam Bộ**","YN:Buộc Mỹ tuyên bố **“Mỹ hóa” trở lại** chiến tranh xâm lược, tức thừa nhận sự thất bại của “Việt Nam hóa chiến tranh”"]}]},
+ {t:"Miền Bắc chống chiến tranh phá hoại lần thứ hai",items:[
+  {t:"Diễn biến",l:["Từ tháng 4 đến {12/1972}: Mỹ phá hoại miền Bắc lần 2 bằng **không quân và hải quân**","{16/4/1972}: **Níchxơn** chính thức tiến hành chiến tranh phá hoại lần 2","{18 – 29/12/1972}: tập kích chiến lược bằng **máy bay B-52** vào **Hà Nội, Hải Phòng**",">Nhằm giành thắng lợi quân sự quyết định, buộc ta kí hiệp định có lợi cho Mỹ"]},
+  {t:"Kết quả: “Điện Biên Phủ trên không”",l:["KQ:Đánh bại cuộc tập kích của Mỹ, làm nên trận ##“Điện Biên Phủ trên không”##, buộc Mỹ:",">Tuyên bố **ngừng các hoạt động chống phá miền Bắc** ({15/1/1973})",">Kí ##Hiệp định Pa-ri## về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam"]},
+  {t:"Thực hiện nghĩa vụ hậu phương",l:["Tiếp nhận hàng viện trợ từ bên ngoài, **chi viện** cho tiền tuyến miền Nam, cả Lào và Cam-pu-chia","{1969 – 1971}: hàng chục vạn thanh niên nhập ngũ, **60%** vào miền Nam, Lào, Cam-pu-chia","{1972}: **22 vạn** thanh niên nhập ngũ, vào chiến trường Đông Dương"]}]}]},
+
+{n:6,c:"#8457e0",t:"GIAI ĐOẠN 1973 – 1975: TẠO THẾ VÀ LỰC",items:[
+ {t:"Miền Bắc",l:["**Khôi phục và phát triển kinh tế – xã hội**","Tiếp tục thực hiện **nghĩa vụ hậu phương**"]},
+ {t:"Âm mưu và hành động của Mỹ và chính quyền Sài Gòn",l:["Sau Hiệp định Pa-ri: Mỹ rút quân nhưng **giữ lại hàng vạn cố vấn quân sự**","Chính quyền Sài Gòn mở chiến dịch **“tràn ngập lãnh thổ”**, liên tiếp hành quân **“bình định – lấn chiếm”** vùng giải phóng","Thực chất: **tiếp tục “Việt Nam hóa chiến tranh”**, phá hoại Hiệp định Pa-ri"]},
+ {t:"Chủ trương của ta: Hội nghị Trung ương Đảng lần thứ 21 (7/1973)",l:["**Kẻ thù**: đế quốc Mỹ và tập đoàn Nguyễn Văn Thiệu","**Nhiệm vụ cơ bản** của cách mạng miền Nam: tiếp tục cách mạng **dân tộc, dân chủ nhân dân**","**Phương pháp**: **bạo lực cách mạng**, nắm vững **chiến lược tiến công**, đấu tranh trên cả ba mặt trận **quân sự, chính trị, ngoại giao**"]},
+ {t:"Diễn biến và chiến thắng Phước Long",l:["Từ cuối năm {1973}: kiên quyết chống bình định lấn chiếm, bảo vệ và mở rộng vùng giải phóng","Cuối {1974}, đầu {1975}: ##Chiến dịch Đường 14 – Phước Long##","KQ:Giải phóng **Đường 14**, thị xã và toàn tỉnh **Phước Long** ({1/1975})","YN:Cho thấy sự **lớn mạnh và khả năng thắng lớn** của quân Giải phóng","YN:Cho thấy sự **suy yếu, bất lực** của quân đội Sài Gòn; khả năng Mỹ **can thiệp trở lại bằng quân sự rất hạn chế**"]}]},
+
+{n:7,c:"#d43a2a",t:"TỔNG TIẾN CÔNG VÀ NỔI DẬY XUÂN 1975",items:[
+ {t:"Khái quát",l:["Diễn ra trong gần **2 tháng** ({4/3} – {2/5/1975})","Qua **3 chiến dịch lớn**: ##Tây Nguyên## → ##Huế – Đà Nẵng## → ##Hồ Chí Minh##"]},
+ {t:"Chiến dịch Tây Nguyên (4/3 – 24/3/1975)",items:[
+  {t:"Vì sao chọn Tây Nguyên?",l:["**Địa bàn chiến lược quan trọng nhất** ở miền Nam","**Địch sơ hở**: chú trọng Kon Tum, không chú ý phòng thủ **Buôn Ma Thuột**","**Ta có nhiều lợi thế**: địa hình thuận lợi cho tiến công lớn, cơ sở hậu cần vững mạnh, đồng bào Tây Nguyên trung thành với cách mạng"]},
+  {t:"Diễn biến",l:["Đánh **nghi binh** ở Plâyku, Kon Tum","{10/3/1975}: tiến công và giải phóng **Buôn Ma Thuột**; địch phản công chiếm lại nhưng không thành","{24/3/1975}: **giải phóng Tây Nguyên**"]},
+  {t:"Ý nghĩa",l:["YN:Chuyển cuộc kháng chiến sang giai đoạn mới: từ **tiến công chiến lược** ở Tây Nguyên thành **tổng tiến công chiến lược** trên toàn chiến trường miền Nam"]},
+  {t:"Nghệ thuật quân sự",l:["NT:Chỉ đạo chiến dịch: **lựa chọn đúng địa bàn** và **chủ động tạo thời cơ** chiến tranh","NT:Trong chiến dịch: **đánh nghi binh, lừa địch để đánh địch**"]}]},
+ {t:"Chiến dịch Huế – Đà Nẵng (21/3 – 29/3/1975)",items:[
+  {t:"Chủ trương",l:["Khi chiến dịch Tây Nguyên đang tiếp diễn, Bộ Chính trị quyết định **giải phóng hoàn toàn miền Nam**, trước hết là giải phóng Huế – Đà Nẵng"]},
+  {t:"Diễn biến",l:["{21/3}: bao vây địch trong thành phố **Huế**","{25/3}: giải phóng **Huế – Thừa Thiên**, tiến tới giải phóng Tam Kỳ, Quảng Ngãi, cô lập Đà Nẵng","{29/3}: giải phóng **Đà Nẵng**, các tỉnh miền Trung và **quần đảo Trường Sa**"]},
+  {t:"Ý nghĩa",l:["YN:Gây **tâm lí tuyệt vọng** trong chính quyền Sài Gòn","YN:Đưa cuộc Tổng tiến công và nổi dậy tiến lên bước mới với **sức mạnh áp đảo**"]}]},
+ {t:"Chiến dịch Hồ Chí Minh (26/4 – 30/4/1975)",items:[
+  {t:"Bối cảnh và chủ trương",l:["Bộ Chính trị nhận định: **“Thời cơ chiến lược đã đến, ta có điều kiện hoàn thành sớm quyết tâm giải phóng miền Nam”**","Quyết định mở cuộc **tổng công kích, tổng khởi nghĩa** vào Sài Gòn – Gia Định","Nhấn mạnh: tập trung nhanh nhất lực lượng, giải phóng miền Nam **trước mùa mưa**","Phương châm: **“Thần tốc, táo bạo, bất ngờ, chắc thắng”**"]},
+  {t:"Diễn biến",l:["Trước chiến dịch: tiến công **Xuân Lộc** và **Phan Rang**","17 giờ {26/4}: **5 cánh quân** vượt qua các tuyến phòng thủ vòng ngoài tiến vào trung tâm Sài Gòn, đánh chiếm các cơ quan đầu não của địch","11 giờ 30 phút {30/4/1975}: lá cờ cách mạng tung bay trên nóc **Dinh Độc Lập**","KQ:Chiến dịch Hồ Chí Minh **toàn thắng**"]},
+  {t:"Giải phóng các tỉnh còn lại",l:["Phương thức: **xã giải phóng xã, huyện giải phóng huyện, tỉnh giải phóng tỉnh**","{2/5/1975}: **Châu Đốc** – tỉnh cuối cùng ở miền Nam được giải phóng"]}]}]},
+
+{n:8,c:"#1fb3a6",t:"NGUYÊN NHÂN THẮNG LỢI",items:[
+ {t:"Nguyên nhân chủ quan",l:["Sự lãnh đạo với **đường lối đúng đắn, sáng tạo** của **Đảng Lao động Việt Nam**, đứng đầu là **Chủ tịch Hồ Chí Minh**","Truyền thống **yêu nước, đoàn kết**, lao động cần cù, chiến đấu dũng cảm của nhân dân cả hai miền","Vai trò to lớn của **hậu phương miền Bắc**, đáp ứng kịp thời yêu cầu chiến đấu ở hai miền"]},
+ {t:"Nguyên nhân khách quan",l:["Đoàn kết, phối hợp chiến đấu, giúp đỡ lẫn nhau của **ba nước Đông Dương**","Sự ủng hộ, giúp đỡ to lớn của các lực lượng tiến bộ, hòa bình, dân chủ và các nước XHCN, đặc biệt là **Trung Quốc và Liên Xô**","Phong trào **phản đối chiến tranh** của nhân dân Mỹ và nhân dân tiến bộ trên thế giới"]}]},
+
+{n:9,c:"#d9558f",t:"Ý NGHĨA LỊCH SỬ",items:[
+ {t:"Đối với Việt Nam",l:["YN:Kết thúc **21 năm** chiến đấu chống Mỹ, **30 năm** chiến tranh giải phóng dân tộc và bảo vệ Tổ quốc từ sau Cách mạng tháng Tám năm 1945","YN:Chấm dứt hoàn toàn ách thống trị của **chủ nghĩa thực dân – đế quốc**, hoàn thành cách mạng **dân tộc dân chủ nhân dân**, thống nhất đất nước","YN:Mở ra **kỉ nguyên mới**: đất nước **độc lập, thống nhất, đi lên chủ nghĩa xã hội**"]},
+ {t:"Đối với thế giới",l:["YN:Tác động mạnh mẽ đến **tình hình nước Mỹ và thế giới**","YN:**Cổ vũ to lớn** phong trào giải phóng dân tộc, cuộc đấu tranh vì hòa bình, dân chủ và chủ nghĩa xã hội nửa sau thế kỉ XX"]}]},
+
+{n:10,c:"#9ab52a",t:"KIẾN THỨC VẬN DỤNG VÀ GHI NHỚ",items:[
+ {t:"A. Đặc điểm chung giai đoạn 1954 – 1975",items:[
+  {q:1,t:"Đặc điểm lớn nhất, độc đáo nhất của nước ta giai đoạn 1954 – 1975?",l:["**Một Đảng lãnh đạo** thực hiện đồng thời **hai nhiệm vụ chiến lược ở hai miền**"]},
+  {q:1,t:"Âm mưu chiến lược của Mỹ khi tiến hành các chiến lược chiến tranh ở miền Nam?",l:["**Chia cắt lâu dài Việt Nam**, biến miền Nam thành **thuộc địa kiểu mới**"]},
+  {q:1,t:"Ta dùng sức mạnh nào để thắng Pháp và Mỹ?",l:["Dùng **sức mạnh của nhiều nhân tố** thắng **sức mạnh quân sự, kinh tế**"]}]},
+ {t:"B. Từ Đồng khởi đến Mậu Thân 1968",items:[
+  {q:1,t:"Hình thức đấu tranh chủ yếu trước Đồng khởi?",l:["**Đấu tranh chính trị** là chủ yếu"]},
+  {q:1,t:"Sự kiện đánh dấu cách mạng miền Nam chuyển sang đấu tranh vũ trang?",l:["**Hội nghị lần thứ 15** Ban Chấp hành Trung ương Đảng"]},
+  {q:1,t:"Tổng tiến công và nổi dậy Mậu Thân 1968 đưa cách mạng miền Nam sang thời kì nào?",l:["Thời kì **“vừa đánh, vừa đàm”**"]}]},
+ {t:"C. Tổng tiến công và nổi dậy Xuân 1975",items:[
+  {q:1,t:"Nghệ thuật quân sự độc đáo của chiến dịch Tây Nguyên?",l:["NT:**Lừa địch để đánh địch**"]},
+  {q:1,t:"Nét nổi bật về nghệ thuật chỉ đạo của Đảng trong Xuân 1975?",l:["NT:**Lựa chọn đúng địa bàn** và **chủ động tạo thời cơ** tiến công"]},
+  {q:1,t:"Vai trò của các lực lượng trong chiến dịch Hồ Chí Minh?",l:["**Vũ trang**: quyết định","**Chính trị**: xung kích, hỗ trợ","**Ngoại giao**: quan trọng, tích cực, chủ động"]}]},
+ {t:"D. Đấu tranh ngoại giao",items:[
+  {q:1,t:"Nhận xét về đấu tranh ngoại giao trong kháng chiến chống Mỹ?",l:["Có **tính độc lập tương đối** trong quan hệ với đấu tranh chính trị, quân sự"]}]},
+ {t:"E. So sánh nhanh ba chiến lược chiến tranh của Mỹ",l:[
+  "#H:Chiến tranh đặc biệt (1961 – 1965)","Lực lượng: **quân đội Sài Gòn**, cố vấn Mỹ chỉ huy","Điểm nhận diện: “ấp chiến lược”, “trực thăng vận”, “thiết xa vận”","Thắng lợi của ta: Ấp Bắc → Bình Giã, Ba Gia, An Lão, Đồng Xoài (phá sản hoàn toàn)",
+  "#H:Chiến tranh cục bộ (1965 – 1968)","Lực lượng: **quân Mỹ, quân đồng minh** và quân đội Sài Gòn","Điểm nhận diện: “tìm diệt”, “bình định”, phá hoại miền Bắc lần thứ nhất","Thắng lợi của ta: Vạn Tường → hai mùa khô → Xuân 1968 (buộc Mỹ “phi Mỹ hóa”)",
+  "#H:Việt Nam hóa chiến tranh (từ 1969)","Lực lượng: chủ yếu **quân đội Sài Gòn**, Mỹ phối hợp hỏa lực, không quân, hậu cần","Điểm nhận diện: “dùng người Đông Dương đánh người Đông Dương”, thủ đoạn ngoại giao, phá hoại miền Bắc lần thứ hai","Thắng lợi của ta: Đường 9 – Nam Lào → Tiến công chiến lược 1972 (buộc Mỹ “Mỹ hóa” trở lại) → “Điện Biên Phủ trên không”",
+  "#H:Điểm giống","Đều là chiến tranh xâm lược **thực dân mới**, cùng âm mưu **chia cắt lâu dài Việt Nam**"]},
+ {t:"G. Dòng thời gian cần nhớ",l:[
+  "#H:1954 – 1960","{1954 – 1956}: miền Bắc 6 đợt giảm tô, 4 đợt cải cách ruộng đất","{1959 – 1960}: phong trào Đồng khởi","{9/1960}: Đại hội III của Đảng","{20/12/1960}: Mặt trận Dân tộc giải phóng miền Nam Việt Nam ra đời",
+  "#H:1961 – 1968","{1961 – 1965}: Kế hoạch 5 năm lần thứ nhất · “Chiến tranh đặc biệt”","{1963}: chiến thắng Ấp Bắc","{5/8/1964}: sự kiện “Vịnh Bắc Bộ”","{18/8/1965}: chiến thắng Vạn Tường","Xuân {1968}: Tổng tiến công và nổi dậy",
+  "#H:1969 – 1973","{6/1969}: Chính phủ Cách mạng lâm thời Cộng hòa miền Nam Việt Nam","{4/1970}: Hội nghị cấp cao ba nước Đông Dương","{1971}: Đường 9 – Nam Lào","{30/3/1972}: mở đầu Tiến công chiến lược","{16/4/1972}: Mỹ phá hoại miền Bắc lần 2","{18 – 29/12/1972}: “Điện Biên Phủ trên không”","{15/1/1973}: Mỹ tuyên bố ngừng chống phá miền Bắc",
+  "#H:1973 – 1975","{7/1973}: Hội nghị Trung ương Đảng lần thứ 21","{1/1975}: giải phóng Phước Long","{4/3 – 24/3/1975}: chiến dịch Tây Nguyên ({10/3}: Buôn Ma Thuột)","{21/3 – 29/3/1975}: chiến dịch Huế – Đà Nẵng","{26/4 – 30/4/1975}: chiến dịch Hồ Chí Minh","{2/5/1975}: Châu Đốc – tỉnh cuối cùng được giải phóng"]}]}
+];
+
+/* ---------------- TRẮC NGHIỆM (a = chỉ số đáp án đúng 0..3) ---------------- */
+const QZ=[
+{lv:"nb",q:"Sau khi Hiệp định Giơ-ne-vơ được kí kết, tình hình Việt Nam có đặc điểm nào sau đây?",o:["Tạm thời bị chia cắt thành hai miền","Hoàn toàn thống nhất về mặt nhà nước","Cả nước cùng đi lên chủ nghĩa xã hội","Cả nước vẫn do thực dân Pháp cai trị"],a:0,e:"Việt Nam tạm thời bị chia cắt: miền Bắc hoàn toàn giải phóng, miền Nam do Mỹ thay thế Pháp, dựng lên chính quyền Ngô Đình Diệm."},
+{lv:"th",q:"Sau năm 1954, Mỹ dựng lên chính quyền Ngô Đình Diệm nhằm mục đích gì?",o:["Giúp Pháp khôi phục nền cai trị ở Đông Dương","Biến miền Nam thành thuộc địa kiểu mới, căn cứ quân sự","Thực hiện thống nhất hai miền theo Hiệp định Giơ-ne-vơ","Xây dựng miền Nam thành một quốc gia trung lập"],a:1,e:"Mỹ phá hoại Hiệp định Giơ-ne-vơ, chia cắt Việt Nam, biến miền Nam thành thuộc địa kiểu mới và căn cứ quân sự ở Đông Nam Á."},
+{lv:"nb",q:"Nội dung nào phản ánh đúng bối cảnh thế giới khi nhân dân Việt Nam kháng chiến chống Mỹ, cứu nước?",o:["Chiến tranh lạnh đã hoàn toàn chấm dứt","Hệ thống xã hội chủ nghĩa đã tan rã","Phong trào giải phóng dân tộc tạm lắng","Đối đầu Đông – Tây ngày càng căng thẳng"],a:3,e:"Chiến tranh lạnh và cục diện đối đầu Đông – Tây tiếp tục diễn ra ngày càng căng thẳng; hệ thống XHCN lớn mạnh, phong trào giải phóng dân tộc phát triển mạnh."},
+{lv:"nb",q:"Trong những năm 1954 – 1956, miền Bắc đã tiến hành",o:["4 đợt giảm tô và 6 đợt cải cách ruộng đất","6 đợt giảm tô và 4 đợt cải cách ruộng đất","5 đợt giảm tô và 5 đợt cải cách ruộng đất","2 đợt giảm tô và 4 đợt cải cách ruộng đất"],a:1,e:"Trong hơn 2 năm (1954 – 1956), miền Bắc tiến hành 6 đợt giảm tô và 4 đợt cải cách ruộng đất."},
+{lv:"nb",q:"Khẩu hiệu nào trở thành hiện thực ở miền Bắc sau cải cách ruộng đất?",o:["“Người cày có ruộng”","“Tấc đất tấc vàng”","“Không một tấc đất bỏ hoang”","“Tất cả vì tiền tuyến”"],a:0,e:"Khẩu hiệu “Người cày có ruộng” trở thành hiện thực, giai cấp địa chủ bị xóa bỏ, nông dân làm chủ nông thôn."},
+{lv:"nb",q:"Khâu chính trong cải tạo quan hệ sản xuất ở miền Bắc (1958 – 1960) là",o:["quốc hữu hóa ngân hàng","cải tạo thương nghiệp","hợp tác hóa nông nghiệp","công nghiệp hóa nông thôn"],a:2,e:"Việc cải tạo quan hệ sản xuất thực hiện trên các lĩnh vực kinh tế, khâu chính là hợp tác hóa nông nghiệp."},
+{lv:"th",q:"Thành tựu của miền Bắc trong những năm 1954 – 1960 có ý nghĩa gì đối với cách mạng cả nước?",o:["Hoàn thành công nghiệp hóa ở miền Bắc","Buộc Mỹ phải rút quân khỏi miền Nam","Hoàn thành sự nghiệp thống nhất đất nước","Xây dựng hậu phương vững chắc cho kháng chiến"],a:3,e:"Miền Bắc được xây dựng thành căn cứ địa cách mạng của cả nước, hậu phương vững chắc của cuộc kháng chiến chống Mỹ, cứu nước."},
+{lv:"nb",q:"Hình thức đấu tranh chủ yếu của nhân dân miền Nam trước phong trào Đồng khởi là",o:["đấu tranh vũ trang","đấu tranh chính trị","đấu tranh ngoại giao","khởi nghĩa từng phần"],a:1,e:"Trước Đồng khởi, nhân dân miền Nam đấu tranh chính trị là chủ yếu: đòi thi hành Hiệp định Giơ-ne-vơ, đòi tự do, dân chủ."},
+{lv:"nb",q:"Nghị quyết 15 của Đảng Lao động Việt Nam đã quyết định vấn đề nào sau đây?",o:["Dùng bạo lực cách mạng đánh đổ chính quyền Mỹ – Diệm","Tiếp tục chỉ đấu tranh chính trị bằng con đường hòa bình","Mở cuộc tổng tiến công vào các đô thị lớn ở miền Nam","Thành lập Chính phủ Cách mạng lâm thời ở miền Nam"],a:0,e:"Nghị quyết 15 quyết định sử dụng bạo lực cách mạng để đánh đổ chính quyền Mỹ – Diệm."},
+{lv:"nb",q:"Phong trào Đồng khởi (1959 – 1960) diễn ra tiêu biểu nhất ở tỉnh nào?",o:["Bình Định","Quảng Ngãi","Bến Tre","Ninh Thuận"],a:2,e:"Phong trào ban đầu nổ ra lẻ tẻ ở Bình Định, Ninh Thuận, Quảng Ngãi rồi lan rộng, tiêu biểu là ở Bến Tre."},
+{lv:"th",q:"Phong trào Đồng khởi đã đưa cách mạng miền Nam chuyển từ",o:["thế tiến công sang thế phòng ngự","tiến công sang tổng tiến công chiến lược","đấu tranh quân sự sang đấu tranh ngoại giao","thế giữ gìn lực lượng sang thế tiến công"],a:3,e:"Đồng khởi đưa cách mạng miền Nam từ thế giữ gìn lực lượng sang thế tiến công."},
+{lv:"nb",q:"Mặt trận Dân tộc giải phóng miền Nam Việt Nam ra đời vào ngày",o:["20/12/1960","18/8/1965","30/3/1972","15/1/1973"],a:0,e:"Từ khí thế của phong trào Đồng khởi, Mặt trận Dân tộc giải phóng miền Nam Việt Nam ra đời ngày 20/12/1960."},
+{lv:"nb",q:"Đại hội đại biểu toàn quốc lần thứ III của Đảng (9/1960) xác định cách mạng miền Bắc có vai trò",o:["quyết định trực tiếp","quyết định nhất","hỗ trợ, bổ sung","xung kích, đi đầu"],a:1,e:"Miền Bắc có vai trò quyết định nhất đối với cách mạng cả nước; miền Nam có vai trò quyết định trực tiếp đối với sự nghiệp giải phóng miền Nam."},
+{lv:"th",q:"Theo Đại hội III của Đảng (9/1960), nhiệm vụ của cách mạng miền Nam là",o:["tiến hành cách mạng xã hội chủ nghĩa","khôi phục kinh tế sau chiến tranh","tiếp tục cách mạng dân tộc dân chủ nhân dân","xây dựng cơ sở vật chất – kĩ thuật của CNXH"],a:2,e:"Miền Nam tiếp tục cách mạng dân tộc dân chủ nhân dân, chống Mỹ và chính quyền tay sai Sài Gòn; miền Bắc thực hiện cách mạng XHCN."},
+{lv:"nb",q:"Mục đích của kế hoạch Nhà nước 5 năm lần thứ nhất (1961 – 1965) ở miền Bắc là",o:["hoàn thành triệt để cải cách ruộng đất","hàn gắn vết thương chiến tranh chống Pháp","khắc phục hậu quả chiến tranh phá hoại","bước đầu xây dựng cơ sở vật chất – kĩ thuật của CNXH"],a:3,e:"Kế hoạch nhằm bước đầu xây dựng cơ sở vật chất – kĩ thuật của chủ nghĩa xã hội."},
+{lv:"nb",q:"Chiến lược “Chiến tranh đặc biệt” của Mỹ được tiến hành bằng lực lượng",o:["quân đội Mỹ và quân đồng minh","quân đội Sài Gòn do cố vấn Mỹ chỉ huy","quân viễn chinh Pháp và quân đội Mỹ","quân đồng minh của Mỹ ở Đông Nam Á"],a:1,e:"“Chiến tranh đặc biệt” tiến hành bằng quân đội Sài Gòn dưới sự chỉ huy của cố vấn Mỹ, dựa vào vũ khí, trang bị của Mỹ."},
+{lv:"nb",q:"“Xương sống” của chiến lược “Chiến tranh đặc biệt” là",o:["ấp chiến lược","trực thăng vận","thiết xa vận","cố vấn Mỹ"],a:0,e:"Dồn dân lập “ấp chiến lược” được coi là “xương sống” của “Chiến tranh đặc biệt”."},
+{lv:"nb",q:"Kế hoạch Xta-lây Tay-lo dự định bình định miền Nam trong vòng",o:["6 tháng","12 tháng","18 tháng","24 tháng"],a:2,e:"Kế hoạch Xta-lây Tay-lo: bình định miền Nam trong 18 tháng. Kế hoạch Giônxơn – Mác Namara: bình định có trọng điểm trong 2 năm."},
+{lv:"th",q:"Âm mưu cơ bản của Mỹ trong chiến lược “Chiến tranh đặc biệt” là",o:["đưa quân Mỹ trực tiếp tham chiến","mở rộng chiến tranh ra toàn Đông Dương","giành thế chủ động trên chiến trường","dùng người Việt đánh người Việt"],a:3,e:"Âm mưu cơ bản là “dùng người Việt đánh người Việt”; âm mưu chiến lược là chia cắt lâu dài Việt Nam."},
+{lv:"th",q:"Chiến thắng Ấp Bắc (1963) có ý nghĩa nào sau đây?",o:["Mở ra khả năng đánh bại “trực thăng vận, thiết xa vận”","Làm phá sản hoàn toàn “Chiến tranh đặc biệt”","Buộc Mỹ phải “phi Mỹ hóa” chiến tranh xâm lược","Mở ra khả năng đánh thắng quân viễn chinh Mỹ"],a:0,e:"Ấp Bắc mở ra khả năng đánh bại chiến thuật “trực thăng vận, thiết xa vận”, chứng minh ta có thể đánh bại “Chiến tranh đặc biệt”."},
+{lv:"nb",q:"Những thắng lợi nào làm phá sản hoàn toàn chiến lược “Chiến tranh đặc biệt” của Mỹ?",o:["Ấp Bắc, Vạn Tường, Phước Long, Xuân Lộc","Bình Giã, Ba Gia, An Lão, Đồng Xoài","Vạn Tường, Đồng Xoài, Đường 9 – Nam Lào","Quảng Trị, Tây Nguyên, Đông Nam Bộ"],a:1,e:"Đông – Xuân 1964 – 1965, các chiến thắng Bình Giã, Ba Gia, An Lão, Đồng Xoài làm phá sản hoàn toàn “Chiến tranh đặc biệt”."},
+{lv:"nb",q:"Phong trào đấu tranh chính trị tiêu biểu góp phần đưa đến sự sụp đổ của chính quyền Ngô Đình Diệm là phong trào",o:["của công nhân","của trí thức","Phật giáo","của tiểu thương"],a:2,e:"Trên mặt trận chính trị, tiêu biểu là phong trào Phật giáo, góp phần đưa đến sự sụp đổ của chính quyền Ngô Đình Diệm."},
+{lv:"th",q:"Điểm khác biệt cơ bản của “Chiến tranh cục bộ” so với “Chiến tranh đặc biệt” là",o:["do quân đội Sài Gòn làm nòng cốt","có quân Mỹ và quân đồng minh trực tiếp tham chiến","là loại hình chiến tranh thực dân mới","sử dụng vũ khí, phương tiện chiến tranh của Mỹ"],a:1,e:"“Chiến tranh cục bộ” được tiến hành bằng quân Mỹ, quân đồng minh và quân đội Sài Gòn. Hai chiến lược đều là chiến tranh thực dân mới và đều dùng vũ khí Mỹ."},
+{lv:"nb",q:"Trong hai mùa khô của “Chiến tranh cục bộ”, Mỹ mở hàng loạt cuộc hành quân",o:["“trực thăng vận” và “thiết xa vận”","“dồn dân” và “lập ấp”","“tràn ngập” và “lấn chiếm”","“tìm diệt” và “bình định”"],a:3,e:"Trong hai mùa khô, Mỹ mở hàng loạt cuộc hành quân “tìm diệt” và “bình định” vào vùng “Đất thánh Việt Cộng”."},
+{lv:"nb",q:"Thắng lợi mở đầu của quân dân miền Nam trong cuộc chiến đấu chống “Chiến tranh cục bộ” là",o:["Vạn Tường (18/8/1965)","Ấp Bắc (1963)","Phước Long (1/1975)","Đồng Xoài (1965)"],a:0,e:"Chiến thắng Vạn Tường (Quảng Ngãi) ngày 18/8/1965 mở ra khả năng đánh thắng Mỹ trong “Chiến tranh cục bộ”."},
+{lv:"nb",q:"Trọng tâm của cuộc Tổng tiến công và nổi dậy Xuân 1968 là",o:["vùng nông thôn","vùng rừng núi","các đô thị","vùng ven biển"],a:2,e:"Cuộc Tổng tiến công và nổi dậy Xuân 1968 có trọng tâm là ở các đô thị."},
+{lv:"th",q:"Thắng lợi nào mở ra bước ngoặt của cuộc kháng chiến chống Mỹ, cứu nước?",o:["Phong trào Đồng khởi 1959 – 1960","Tổng tiến công và nổi dậy Xuân 1968","Chiến thắng Đường 9 – Nam Lào 1971","Chiến thắng Phước Long đầu năm 1975"],a:1,e:"Xuân 1968 mở ra bước ngoặt: làm lung lay ý chí xâm lược của Mỹ, buộc Mỹ “phi Mỹ hóa”, ngừng phá hoại miền Bắc và đàm phán ở Pa-ri."},
+{lv:"th",q:"Nội dung nào KHÔNG phải là kết quả của Tổng tiến công và nổi dậy Xuân 1968?",o:["Buộc Mỹ “phi Mỹ hóa” chiến tranh xâm lược","Buộc Mỹ chấp nhận đàm phán ở Pa-ri","Làm lung lay ý chí xâm lược của Mỹ","Buộc Mỹ “Mỹ hóa” trở lại chiến tranh"],a:3,e:"“Mỹ hóa” trở lại là hệ quả của cuộc Tiến công chiến lược năm 1972, không phải của Xuân 1968."},
+{lv:"vd",q:"Sau Tổng tiến công và nổi dậy Mậu Thân 1968, cách mạng miền Nam bước sang thời kì mới với đặc điểm",o:["vừa đánh, vừa đàm","chỉ đấu tranh ngoại giao","chuyển sang phòng ngự","giữ gìn lực lượng"],a:0,e:"Mỹ phải chấp nhận đàm phán ở Pa-ri, cách mạng miền Nam bước sang thời kì “vừa đánh, vừa đàm”."},
+{lv:"nb",q:"Mỹ dựng lên sự kiện nào để lấy cớ mở rộng chiến tranh ra miền Bắc?",o:["Sự kiện Vạn Tường","Sự kiện Phước Long","Sự kiện “Vịnh Bắc Bộ”","Sự kiện Lam Sơn 719"],a:2,e:"Mỹ dựng lên sự kiện “Vịnh Bắc Bộ” (8/1964), từ năm 1965 chính thức mở rộng chiến tranh ra miền Bắc lần thứ nhất."},
+{lv:"th",q:"Trong cuộc chiến đấu chống chiến tranh phá hoại lần thứ nhất, quân dân miền Bắc đã",o:["dừng mọi hoạt động sản xuất để tập trung chiến đấu","vừa chiến đấu, vừa sản xuất, vừa làm nghĩa vụ hậu phương","tập trung sản xuất, tạm ngừng chi viện cho miền Nam","chuyển toàn bộ lực lượng vào chiến trường miền Nam"],a:1,e:"Miền Bắc chuyển mọi hoạt động sang thời chiến, vừa chiến đấu, vừa phát triển kinh tế – xã hội, vừa làm nghĩa vụ hậu phương lớn."},
+{lv:"nb",q:"Lực lượng chủ yếu trong chiến lược “Việt Nam hóa chiến tranh” là",o:["quân đội Mỹ","quân đồng minh của Mỹ","lực lượng cố vấn Mỹ","quân đội Sài Gòn"],a:3,e:"Tiến hành chủ yếu bằng quân đội Sài Gòn, có sự phối hợp hỏa lực, không quân, hậu cần của Mỹ và do cố vấn Mỹ chỉ huy."},
+{lv:"th",q:"Trong “Việt Nam hóa chiến tranh”, Mỹ thỏa hiệp với Trung Quốc, hòa hoãn với Liên Xô nhằm",o:["hạn chế sự giúp đỡ của hai nước này đối với Việt Nam","chấm dứt hoàn toàn cục diện Chiến tranh lạnh","tìm cách rút quân khỏi toàn bộ châu Á","lôi kéo hai nước này cùng tham chiến ở Việt Nam"],a:0,e:"Đây là thủ đoạn ngoại giao nhằm hạn chế sự giúp đỡ của Trung Quốc, Liên Xô đối với cuộc kháng chiến của nhân dân ta."},
+{lv:"nb",q:"Chính phủ Cách mạng lâm thời Cộng hòa miền Nam Việt Nam ra đời vào thời gian nào?",o:["Tháng 12/1960","Tháng 6/1969","Tháng 4/1970","Tháng 7/1973"],a:1,e:"Chính phủ Cách mạng lâm thời Cộng hòa miền Nam Việt Nam ra đời tháng 6/1969."},
+{lv:"nb",q:"Năm 1971, quân dân Việt Nam phối hợp với quân dân Lào đánh bại cuộc hành quân nào?",o:["Vạn Tường","Phước Long","Lam Sơn 719","Xuân Lộc"],a:2,e:"Quân dân Việt – Lào đánh bại cuộc hành quân Lam Sơn 719 ở Đường 9 – Nam Lào, giữ vững hành lang chiến lược của cách mạng Đông Dương."},
+{lv:"nb",q:"Hướng tiến công chủ yếu của cuộc Tiến công chiến lược năm 1972 là",o:["Tây Nguyên","Đông Nam Bộ","Đà Nẵng","Quảng Trị"],a:3,e:"Ngày 30/3/1972, ta đánh vào Quảng Trị, lấy Quảng Trị làm hướng tiến công chủ yếu rồi phát triển khắp chiến trường miền Nam."},
+{lv:"th",q:"Cuộc Tiến công chiến lược năm 1972 buộc Mỹ phải",o:["tuyên bố “Mỹ hóa” trở lại chiến tranh xâm lược","tuyên bố “phi Mỹ hóa” chiến tranh xâm lược","rút toàn bộ cố vấn quân sự về nước","bắt đầu tiến hành “Chiến tranh cục bộ”"],a:0,e:"Mỹ phải tuyên bố “Mỹ hóa” trở lại chiến tranh xâm lược, tức thừa nhận sự thất bại của “Việt Nam hóa chiến tranh”."},
+{lv:"nb",q:"Trận “Điện Biên Phủ trên không” là thắng lợi của quân dân miền Bắc trước cuộc tập kích bằng máy bay B-52 vào",o:["Vinh, Đồng Hới","Hà Nội, Hải Phòng","Nam Định, Thanh Hóa","Quảng Ninh, Thái Nguyên"],a:1,e:"Từ ngày 18 đến ngày 29/12/1972, Mỹ dùng máy bay B-52 tập kích chiến lược vào Hà Nội, Hải Phòng."},
+{lv:"th",q:"Thắng lợi nào của quân dân miền Bắc buộc Mỹ phải kí Hiệp định Pa-ri về Việt Nam?",o:["Hoàn thành kế hoạch 5 năm lần thứ nhất","Đánh bại chiến tranh phá hoại lần thứ nhất","Trận “Điện Biên Phủ trên không” cuối năm 1972","Hoàn thành cải cách ruộng đất ở miền Bắc"],a:2,e:"“Điện Biên Phủ trên không” buộc Mỹ ngừng các hoạt động chống phá miền Bắc (15/1/1973) và kí Hiệp định Pa-ri."},
+{lv:"th",q:"Sau Hiệp định Pa-ri, việc chính quyền Sài Gòn mở các cuộc hành quân “bình định – lấn chiếm” thực chất là",o:["thực hiện đúng các điều khoản của Hiệp định","chuẩn bị rút khỏi các đô thị lớn ở miền Nam","mở đầu chiến lược “Chiến tranh đặc biệt” mới","tiếp tục chiến lược “Việt Nam hóa chiến tranh”"],a:3,e:"Thực chất là tiếp tục “Việt Nam hóa chiến tranh”, phá hoại Hiệp định Pa-ri."},
+{lv:"nb",q:"Hội nghị Trung ương Đảng lần thứ 21 (7/1973) xác định đấu tranh trên cả ba mặt trận nào?",o:["Quân sự, chính trị, ngoại giao","Kinh tế, chính trị, văn hóa","Quân sự, kinh tế, ngoại giao","Chính trị, văn hóa, ngoại giao"],a:0,e:"Hội nghị xác định con đường bạo lực cách mạng, nắm vững chiến lược tiến công, đấu tranh trên cả ba mặt trận quân sự, chính trị, ngoại giao."},
+{lv:"th",q:"Chiến thắng Phước Long (1/1975) cho thấy điều gì?",o:["Quân đội Sài Gòn vẫn giữ được thế chủ động","Khả năng Mỹ can thiệp trở lại bằng quân sự rất hạn chế","Mỹ sẵn sàng đưa quân trở lại miền Nam Việt Nam","Miền Nam đã được giải phóng hoàn toàn"],a:1,e:"Phước Long cho thấy quân Giải phóng lớn mạnh, quân đội Sài Gòn suy yếu, khả năng Mỹ can thiệp trở lại bằng quân sự rất hạn chế."},
+{lv:"nb",q:"Cuộc Tổng tiến công và nổi dậy Xuân 1975 trải qua ba chiến dịch lớn theo thứ tự nào?",o:["Huế – Đà Nẵng, Tây Nguyên, Hồ Chí Minh","Tây Nguyên, Hồ Chí Minh, Huế – Đà Nẵng","Tây Nguyên, Huế – Đà Nẵng, Hồ Chí Minh","Hồ Chí Minh, Tây Nguyên, Huế – Đà Nẵng"],a:2,e:"Tây Nguyên (4/3 – 24/3), Huế – Đà Nẵng (21/3 – 29/3), Hồ Chí Minh (26/4 – 30/4)."},
+{lv:"th",q:"Nội dung nào KHÔNG phải là lí do Bộ Chính trị chọn Tây Nguyên làm hướng tiến công chủ yếu năm 1975?",o:["Là địa bàn chiến lược quan trọng nhất ở miền Nam","Địch bố phòng sơ hở, không chú ý Buôn Ma Thuột","Ta có cơ sở hậu cần vững mạnh, địa hình thuận lợi","Là nơi đặt cơ quan đầu não của chính quyền Sài Gòn"],a:3,e:"Cơ quan đầu não của chính quyền Sài Gòn ở Sài Gòn. Ba ý còn lại là lí do ta chọn Tây Nguyên."},
+{lv:"nb",q:"Ngày 10/3/1975, quân ta tiến công và giải phóng",o:["Buôn Ma Thuột","Kon Tum","Plâyku","Phước Long"],a:0,e:"Sau khi đánh nghi binh ở Plâyku, Kon Tum, ngày 10/3/1975 ta tiến công và giải phóng Buôn Ma Thuột."},
+{lv:"th",q:"Chiến dịch Tây Nguyên thắng lợi đã chuyển cuộc kháng chiến chống Mỹ sang giai đoạn mới là",o:["từ phòng ngự chiến lược sang phản công chiến lược","từ tiến công chiến lược sang tổng tiến công chiến lược","từ đấu tranh chính trị sang đấu tranh vũ trang","từ giữ gìn lực lượng sang tiến công chiến lược"],a:1,e:"Từ tiến công chiến lược ở Tây Nguyên phát triển thành tổng tiến công chiến lược trên toàn chiến trường miền Nam."},
+{lv:"vd",q:"Nghệ thuật quân sự độc đáo của chiến dịch Tây Nguyên (3/1975) là",o:["vây, lấn, tấn, diệt","đánh điểm, diệt viện","lừa địch để đánh địch","đánh nhanh, thắng nhanh"],a:2,e:"Ta đánh nghi binh ở Plâyku, Kon Tum để tiến công Buôn Ma Thuột: lừa địch để đánh địch."},
+{lv:"nb",q:"Quần đảo Trường Sa được giải phóng gắn với chiến dịch nào?",o:["Chiến dịch Tây Nguyên","Chiến dịch Hồ Chí Minh","Chiến dịch Đường 14 – Phước Long","Chiến dịch Huế – Đà Nẵng"],a:3,e:"Theo tài liệu, trong chiến dịch Huế – Đà Nẵng ta giải phóng Đà Nẵng, các tỉnh miền Trung và quần đảo Trường Sa."},
+{lv:"nb",q:"Phương châm của chiến dịch Hồ Chí Minh là",o:["“Thần tốc, táo bạo, bất ngờ, chắc thắng”","“Đánh ăn chắc, tiến ăn chắc”","“Tích cực, chủ động, cơ động, linh hoạt”","“Đánh nhanh, thắng nhanh”"],a:0,e:"Phương châm của chiến dịch Hồ Chí Minh: “Thần tốc, táo bạo, bất ngờ, chắc thắng”."},
+{lv:"nb",q:"Sự kiện nào báo hiệu chiến dịch Hồ Chí Minh toàn thắng?",o:["Quân ta tiến công Xuân Lộc và Phan Rang","Lá cờ cách mạng tung bay trên nóc Dinh Độc Lập","Tỉnh Châu Đốc được giải phóng","Quân ta giải phóng Đà Nẵng"],a:1,e:"11 giờ 30 phút ngày 30/4/1975, lá cờ cách mạng tung bay trên nóc Dinh Độc Lập, báo hiệu chiến dịch Hồ Chí Minh toàn thắng."},
+{lv:"nb",q:"Tỉnh cuối cùng ở miền Nam được giải phóng (2/5/1975) là",o:["Bến Tre","Phước Long","Châu Đốc","Ninh Thuận"],a:2,e:"Đến ngày 2/5/1975, Châu Đốc là tỉnh cuối cùng ở miền Nam được giải phóng."},
+{lv:"vd",q:"Trong chiến dịch Hồ Chí Minh, lực lượng nào giữ vai trò quyết định?",o:["Lực lượng chính trị","Đấu tranh ngoại giao","Lực lượng hậu cần","Lực lượng vũ trang"],a:3,e:"Lực lượng vũ trang giữ vai trò quyết định; lực lượng chính trị xung kích, hỗ trợ; đấu tranh ngoại giao quan trọng, tích cực, chủ động."},
+{lv:"vd",q:"Nét nổi bật về nghệ thuật chỉ đạo của Đảng trong Tổng tiến công và nổi dậy Xuân 1975 là",o:["lựa chọn đúng địa bàn và chủ động tạo thời cơ","tiến công đồng loạt vào mọi đô thị cùng lúc","lấy đấu tranh ngoại giao làm mặt trận quyết định","dựa hoàn toàn vào sự giúp đỡ từ bên ngoài"],a:0,e:"Nét nổi bật là lựa chọn đúng địa bàn (Tây Nguyên) và chủ động tạo thời cơ tiến công."},
+{lv:"vd",q:"Đặc điểm lớn nhất, độc đáo nhất của cách mạng Việt Nam giai đoạn 1954 – 1975 là",o:["cả nước cùng tiến hành cách mạng xã hội chủ nghĩa","một Đảng lãnh đạo thực hiện đồng thời hai nhiệm vụ chiến lược ở hai miền","hai miền thực hiện một nhiệm vụ chiến lược giống nhau","mỗi miền do một chính đảng riêng lãnh đạo cách mạng"],a:1,e:"Một Đảng lãnh đạo thực hiện đồng thời hai nhiệm vụ: cách mạng XHCN ở miền Bắc và cách mạng dân tộc dân chủ nhân dân ở miền Nam."},
+{lv:"vd",q:"Điểm giống nhau của các chiến lược chiến tranh Mỹ thực hiện ở miền Nam Việt Nam (1961 – 1973) là",o:["đều dùng quân Mỹ làm lực lượng chủ yếu","đều chỉ diễn ra trong phạm vi miền Nam","đều nhằm chia cắt lâu dài Việt Nam","đều dựa vào hệ thống “ấp chiến lược”"],a:2,e:"Âm mưu chiến lược chung của Mỹ là chia cắt lâu dài Việt Nam, biến miền Nam thành thuộc địa kiểu mới."},
+{lv:"th",q:"Nội dung nào là nguyên nhân khách quan dẫn đến thắng lợi của cuộc kháng chiến chống Mỹ, cứu nước?",o:["Đường lối đúng đắn, sáng tạo của Đảng","Truyền thống yêu nước của nhân dân","Vai trò to lớn của hậu phương miền Bắc","Sự đoàn kết của ba nước Đông Dương"],a:3,e:"Khách quan: đoàn kết ba nước Đông Dương, sự giúp đỡ của các nước XHCN và lực lượng tiến bộ, phong trào phản chiến. Ba ý còn lại là chủ quan."},
+{lv:"nb",q:"Thắng lợi của cuộc kháng chiến chống Mỹ, cứu nước đã kết thúc",o:["21 năm chiến đấu chống Mỹ, 30 năm chiến tranh giải phóng dân tộc","9 năm chiến đấu chống Mỹ, 21 năm chiến tranh giải phóng dân tộc","30 năm chiến đấu chống Mỹ, 21 năm chiến tranh giải phóng dân tộc","18 năm chiến đấu chống Mỹ, 30 năm chiến tranh giải phóng dân tộc"],a:0,e:"Kết thúc 21 năm chiến đấu chống Mỹ, 30 năm chiến tranh giải phóng dân tộc và bảo vệ Tổ quốc từ sau Cách mạng tháng Tám năm 1945."},
+{lv:"th",q:"Thắng lợi của cuộc kháng chiến chống Mỹ, cứu nước đã mở ra kỉ nguyên mới nào cho dân tộc Việt Nam?",o:["Kỉ nguyên đổi mới, hội nhập quốc tế","Kỉ nguyên độc lập, thống nhất, đi lên CNXH","Kỉ nguyên giành chính quyền về tay nhân dân","Kỉ nguyên hoàn thành cách mạng ở miền Bắc"],a:1,e:"Mở ra kỉ nguyên đất nước độc lập, thống nhất, đi lên chủ nghĩa xã hội."},
+{lv:"vd",q:"Nhận xét nào đúng về đấu tranh ngoại giao trong cuộc kháng chiến chống Mỹ, cứu nước?",o:["Hoàn toàn tách rời đấu tranh quân sự, chính trị","Giữ vai trò quyết định thắng lợi trên chiến trường","Có tính độc lập tương đối với đấu tranh quân sự, chính trị","Chỉ phụ thuộc vào thái độ của các nước lớn"],a:2,e:"Đấu tranh ngoại giao có tính độc lập tương đối trong quan hệ với đấu tranh chính trị, quân sự."}
+];
+
+/* ===================================================================== */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function fmt(s){return esc(s).replace(/\{([^}]+)\}/g,'<span class="dt">$1</span>').replace(/##(.+?)##/g,'<span class="ev">$1</span>').replace(/\*\*(.+?)\*\*/g,'<b class="kw">$1</b>');}
+const TAGS={"KQ:":["kq","Kết quả"],"YN:":["yn","Ý nghĩa"],"NT:":["nt","Nghệ thuật QS"],"MT:":["mt","Mục tiêu"]};
+function line(s){
+  let cls="",badge="";
+  if(s.startsWith(">")){cls="sub";s=s.slice(1).trim();}
+  if(s.startsWith("#H:"))return '<li class="hd">'+fmt(s.slice(3))+'</li>';
+  const k=s.slice(0,3);
+  if(TAGS[k]){cls+=" "+TAGS[k][0];badge='<span class="bd">'+TAGS[k][1]+'</span>';s=s.slice(3).trim();}
+  return '<li class="'+cls.trim()+'">'+badge+fmt(s)+'</li>';
+}
+/* ---------- Tabs ---------- */
+function showView(v){
+  $$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  $$(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
+  history.replaceState(null,"","#"+v);
+}
+$$("nav button").forEach(b=>b.onclick=()=>{showView(b.dataset.v);window.scrollTo(0,0);});
+
+/* ---------- Accordion ---------- */
+function accItem(it){
+  const body=(it.l?'<ul class="ln">'+it.l.map(line).join("")+'</ul>':"")+(it.items?it.items.map(accItem).join(""):"");
+  return '<div class="ai'+(it.q?' qa':'')+'"><button class="ah" aria-expanded="false"><span class="at">'+fmt(it.t)+'</span><span class="ic"></span></button><div class="ab"><div class="abi"><div class="pad">'+body+'</div></div></div></div>';
+}
+$("#acc").innerHTML=ACC.map(s=>'<section class="sec'+(s.n===1?' open':'')+'" style="--c:'+s.c+'"><button class="sh" aria-expanded="'+(s.n===1)+'"><span class="num">'+s.n+'</span><span class="st">PHẦN '+s.n+'. '+fmt(s.t)+'</span><span class="ic"></span></button><div class="ab"><div class="abi"><div class="pad">'+s.items.map(accItem).join("")+'</div></div></div></section>').join("");
+$("#acc").addEventListener("click",e=>{const h=e.target.closest(".sh,.ah");if(!h)return;const p=h.parentElement;p.classList.toggle("open");h.setAttribute("aria-expanded",p.classList.contains("open"));});
+$("#accexp").onclick=()=>$$("#acc .sec,#acc .ai").forEach(x=>{x.classList.add("open");x.firstElementChild.setAttribute("aria-expanded","true");});
+$("#acccol").onclick=()=>$$("#acc .sec,#acc .ai").forEach(x=>{x.classList.remove("open");x.firstElementChild.setAttribute("aria-expanded","false");});
+
+/* ---------- Quiz ---------- */
+const LV={nb:"Nhận biết",th:"Thông hiểu",vd:"Vận dụng"};
+let order=[],perm=[],sel={},res={},submitted=false;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function buildQuiz(){
+  order=QZ.map((_,i)=>i);if($("#shq").checked)shuffle(order);
+  perm=QZ.map(()=>{const p=[0,1,2,3];return $("#sho").checked?shuffle(p):p;});
+  sel={};res={};submitted=false;
+  $("#quiz").classList.remove("only-wrong");
+  $("#quiz").innerHTML=order.map((qi,k)=>{const q=QZ[qi];
+    return '<div class="qc" data-i="'+qi+'"><div class="qh"><span class="qn">Câu '+(k+1)+'</span><span class="lv lv-'+q.lv+'">'+LV[q.lv]+'</span></div><div class="qq">'+fmt(q.q)+'</div><div class="opts">'+
+    perm[qi].map((oi,j)=>'<button class="op" data-o="'+oi+'"><span class="ol">'+"ABCD"[j]+'</span><span>'+fmt(q.o[oi])+'</span></button>').join("")+
+    '</div><div class="qrow"><button class="btn chk" disabled>Kiểm tra đáp án</button></div><div class="ex"></div></div>';}).join("");
+  $("#qres").classList.remove("on");$("#qres").innerHTML="";
+  upd();
+}
+function letterOf(qi,oi){return "ABCD"[perm[qi].indexOf(oi)];}
+function check(qi){
+  if(qi in res)return;
+  const q=QZ[qi],c=$('.qc[data-i="'+qi+'"]'),s=sel[qi];
+  const ok=s===q.a;res[qi]=ok;
+  c.classList.add("done",ok?"right":"wrong");
+  c.querySelectorAll(".op").forEach(b=>{const o=+b.dataset.o;b.disabled=true;if(o===q.a)b.classList.add("cor");else if(o===s)b.classList.add("inc");});
+  c.querySelector(".chk").disabled=true;
+  c.querySelector(".ex").innerHTML=(s===undefined?'<span class="v w">✘ Chưa trả lời.</span> ':ok?'<span class="v r">✔ Chính xác!</span> ':'<span class="v w">✘ Chưa đúng.</span> ')+
+    'Đáp án đúng: <b>'+letterOf(qi,q.a)+'</b>. '+fmt(q.e);
+  upd();
+}
+function upd(){
+  const n=QZ.length,d=Object.keys(res).length,r=Object.values(res).filter(Boolean).length;
+  $("#qtot").textContent=n;$("#qdone").textContent=d;$("#qright").textContent=r;
+  $("#qprog").style.width=(d/n*100)+"%";
+  if(d===n&&!submitted)showResult();
+}
+function showResult(){
+  submitted=true;
+  const n=QZ.length,r=Object.values(res).filter(Boolean).length,sc=(r/n*10);
+  const msg=sc>=9?"Xuất sắc! Bạn nắm rất chắc kiến thức Bài 8. 🏆":sc>=8?"Rất tốt! Ôn lại vài câu sai là hoàn hảo. 👏":sc>=6.5?"Khá! Hãy xem lại các câu sai và phần Hệ thống kiến thức. 💪":sc>=5?"Đạt. Cần ôn thêm các mốc thời gian và chiến dịch. 📚":"Chưa đạt. Hãy học lại phần Hệ thống kiến thức rồi làm lại nhé! 🔁";
+  $("#qres").innerHTML='<div class="sc">'+sc.toFixed(1).replace(".",",")+' / 10</div><p>Đúng <b>'+r+'</b>/'+n+' câu</p><p>'+msg+'</p><div class="toolbar" style="justify-content:center;margin:10px 0 0"><label class="chkl"><input type="checkbox" id="onlyw"> Chỉ hiện câu sai</label><button class="btn pri" id="qagain">🔄 Làm lại (đề trộn mới)</button></div>';
+  $("#qres").classList.add("on");
+  $("#onlyw").onchange=e=>$("#quiz").classList.toggle("only-wrong",e.target.checked);
+  $("#qagain").onclick=()=>{buildQuiz();window.scrollTo({top:0,behavior:"smooth"});};
+  $("#qres").scrollIntoView({behavior:"smooth",block:"center"});
+}
+$("#quiz").addEventListener("click",e=>{
+  const c=e.target.closest(".qc");if(!c)return;const qi=+c.dataset.i;
+  const op=e.target.closest(".op");
+  if(op&&!(qi in res)){c.querySelectorAll(".op").forEach(b=>b.classList.remove("sel"));op.classList.add("sel");sel[qi]=+op.dataset.o;c.querySelector(".chk").disabled=false;return;}
+  if(e.target.closest(".chk"))check(qi);
+});
+function submitAll(){
+  const un=QZ.filter((_,i)=>!(i in sel)&&!(i in res)).length;
+  if(un>0&&!confirm("Còn "+un+" câu chưa chọn đáp án. Vẫn nộp bài? (Câu chưa làm tính là sai)"))return;
+  order.forEach(check);
+  if(!submitted)showResult();else $("#qres").scrollIntoView({behavior:"smooth",block:"center"});
+}
+$("#qsubmit").onclick=submitAll;$("#qsubmit2").onclick=submitAll;
+const again=()=>{if(Object.keys(sel).length&&!submitted&&!confirm("Làm lại sẽ xóa các câu đã chọn. Tiếp tục?"))return;buildQuiz();window.scrollTo({top:0,behavior:"smooth"});};
+$("#qnew").onclick=again;$("#qnew2").onclick=again;
+$("#shq").onchange=$("#sho").onchange=()=>{if(!Object.keys(sel).length||submitted)buildQuiz();};
+
+/* ---------- Help ---------- */
+const dlg=$("#help");
+$("#helpBtn").onclick=()=>dlg.showModal?dlg.showModal():dlg.setAttribute("open","");
+$("#helpClose").onclick=()=>dlg.close?dlg.close():dlg.removeAttribute("open");
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});
+
+/* ---------- Init ---------- */
+const setHH=()=>document.documentElement.style.setProperty("--hh",document.querySelector("header").offsetHeight+"px");
+setHH();window.addEventListener("resize",setHH);
+buildQuiz();
+const h=location.hash.slice(1);
+showView(["acc","quiz"].includes(h)?h:"acc");
+</script>
+</body>
+</html>
